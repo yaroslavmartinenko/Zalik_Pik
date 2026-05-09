@@ -2,16 +2,19 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View, SafeAreaView, Text } from 'react-native';
 import Display from './components/Display';
 import ButtonGrid from './components/ButtonGrid';
+import useCalculator from './hooks/useCalculator';
 
 export default function App() {
+  const { display, expression, handlePress } = useCalculator();
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar style="light" />
       <View style={styles.container}>
         <Text style={styles.title}>Calculator</Text>
         <View style={styles.calcBody}>
-          <Display value="0" expression="" />
-          <ButtonGrid onPress={() => {}} />
+          <Display value={display} expression={expression} />
+          <ButtonGrid onPress={handlePress} />
         </View>
       </View>
     </SafeAreaView>
