@@ -1,20 +1,40 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View, SafeAreaView, Text } from 'react-native';
+import Display from './components/Display';
+import ButtonGrid from './components/ButtonGrid';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.safe}>
+      <StatusBar style="light" />
+      <View style={styles.container}>
+        <Text style={styles.title}>Calculator</Text>
+        <View style={styles.calcBody}>
+          <Display value="0" expression="" />
+          <ButtonGrid onPress={() => {}} />
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: '#1C1C1C',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
+  },
+  title: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '400',
+    paddingHorizontal: 16,
+    paddingBottom: 4,
+  },
+  calcBody: {
+    backgroundColor: '#1C1C1C',
   },
 });
