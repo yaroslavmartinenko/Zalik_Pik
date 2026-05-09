@@ -13,6 +13,11 @@ export default function useCalculator() {
   const [operator, setOperator] = useState(null);
   const [waitingForOperand, setWaitingForOperand] = useState(false);
   const [isError, setIsError] = useState(false);
+  const [history, setHistory] = useState([]);
+
+  const addToHistory = (expr, result) => {
+    setHistory((prev) => [{ expression: expr, result }, ...prev].slice(0, 30));
+  };
 
   const inputDigit = (digit) => {
     if (isError) return;
@@ -84,9 +89,11 @@ export default function useCalculator() {
       const formatted = formatNumber(result);
       setExpression(`${expr} =`);
       setDisplay(formatted);
+      addToHistory(`${expr} =`, formatted);
     } catch {
       setExpression(`${expr} =`);
       setDisplay('Cannot divide by zero');
+      addToHistory(`${expr} =`, 'Error');
       setIsError(true);
     }
     setPrevValue(null);
@@ -156,5 +163,5 @@ export default function useCalculator() {
     handleFunction(label);
   };
 
-  return { display, expression, handlePress };
+  return { display, expression, history, handlePress };
 }
