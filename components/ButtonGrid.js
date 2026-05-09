@@ -23,10 +23,11 @@ export default function ButtonGrid({ onPress }) {
 
 const styles = StyleSheet.create({
   grid: {
-    paddingHorizontal: 4,
-    paddingBottom: 12,
+    paddingHorizontal: 6,
+    paddingBottom: 10,
   },
   row: {
     flexDirection: 'row',
+    height: 72,
   },
 });

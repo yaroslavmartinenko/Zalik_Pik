@@ -1,15 +1,26 @@
 import { View, Text, StyleSheet } from 'react-native';
 
 export default function Display({ value, expression }) {
-  const valueFontSize = value.length > 12 ? 32 : value.length > 8 ? 42 : 56;
+  const isError = value.includes('Cannot') || value.includes('Invalid') || value === 'Error';
+
+  const getFontSize = () => {
+    if (isError) return 22;
+    if (value.length > 15) return 28;
+    if (value.length > 11) return 36;
+    if (value.length > 8)  return 44;
+    return 56;
+  };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.expression} numberOfLines={2} ellipsizeMode="head">
+      <Text style={styles.expression} numberOfLines={1} ellipsizeMode="head">
         {expression || ' '}
       </Text>
       <Text
-        style={[styles.value, { fontSize: valueFontSize }]}
+        style={[
+          styles.value,
+          { fontSize: getFontSize(), color: isError ? '#FF6B6B' : '#FFFFFF' },
+        ]}
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.4}
@@ -23,22 +34,18 @@ export default function Display({ value, expression }) {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
-    paddingTop: 8,
-    paddingBottom: 20,
+    paddingBottom: 16,
     alignItems: 'flex-end',
-    minHeight: 150,
-    justifyContent: 'flex-end',
   },
   expression: {
     fontSize: 16,
     color: '#8A8A8A',
-    marginBottom: 4,
+    marginBottom: 6,
     textAlign: 'right',
-    lineHeight: 22,
   },
   value: {
-    color: '#FFFFFF',
     fontWeight: '300',
     letterSpacing: -1,
+    textAlign: 'right',
   },
 });
